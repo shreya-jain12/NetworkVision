@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Live Traffic{% endblock %}
+{% block page_title %}Live Traffic{% endblock %}
+
+{% block content %}
+<!-- Filter Bar -->
+<div class="filter-bar">
+    <select class="filter-select" id="filterProtocol" onchange="refreshTraffic()">
+        <option value="">All Protocols</option>
+        <option value="TCP">TCP</option>
+        <option value="UDP">UDP</option>
+        <option value="ICMP">ICMP</option>
+    </select>
+    <input type="text" class="filter-input" id="filterIP" placeholder="Filter by IP..."
+           style="width:180px;" onkeyup="handleIPFilter(event)">
+    <button class="btn-cyber btn-cyber-primary btn-sm" onclick="refreshTraffic()">
+        <i class="fas fa-search"></i> Filter
+    </button>
+    <div style="margin-left:auto;display:flex;align-items:center;gap:12px;">
+        <label style="font-size:12px;color:var(--text-secondary);display:flex;align-items:center;gap:6px;">
+            <input type="checkbox" id="autoScrollToggle" checked> Auto-scroll
+        </label>
+        <span class="live-indicator" id="trafficLive">Live</span>
+        <span style="font-size:12px;color:var(--text-muted);" id="packetCountLabel">0 packets</span>
+    </div>
+</div>
+
+<!-- Traffic Table -->
+<div class="glass-card" style="padding:0;overflow:hidden;">
+    <div class="data-table-wrapper" style="max-height:calc(100vh - 240px);overflow-y:auto;" id="trafficTableWrapper">
+        <table class="data-table" id="trafficTable">
+            <thead>
+                <tr>
+                    <th style="width:60px;">#</th>
+                    <th>Time</th>
+                    <th>Source IP</th>
+                    <th>Src Port</th>
+                    <th>Destination IP</th>
+                    <th>Dst Port</th>
+                    <th>Protocol</th>
+                    <th>Size</th>
+                    <th>Info</th>
+                </tr>
+            </thead>
+            <tbody id="trafficBody">
+                <tr>
+                    <td colspan="9" class="empty-state" style="padding:60px;">
+                        <i class="fas fa-satellite-dish" style="font-size:36px;"></i>
+                        <h3>Waiting for traffic...</h3>
+                        <p>Start capture to see live network packets</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/traffic.js') }}"></script>
+{% endblock %}

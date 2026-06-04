@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Alerts{% endblock %}
+{% block page_title %}Security Alerts{% endblock %}
+
+{% block content %}
+<!-- Tabs -->
+<div class="nav-tabs-custom" id="alertTabs">
+    <button class="nav-tab active" data-type="" onclick="filterAlerts(this, '')">
+        <i class="fas fa-list"></i> All
+    </button>
+    <button class="nav-tab" data-type="PORT_SCAN" onclick="filterAlerts(this, 'PORT_SCAN')">
+        <i class="fas fa-crosshairs"></i> Port Scan
+    </button>
+    <button class="nav-tab" data-type="BRUTE_FORCE" onclick="filterAlerts(this, 'BRUTE_FORCE')">
+        <i class="fas fa-key"></i> Brute Force
+    </button>
+    <button class="nav-tab" data-type="AI_ANOMALY" onclick="filterAlerts(this, 'AI_ANOMALY')">
+        <i class="fas fa-brain"></i> AI Anomaly
+    </button>
+    <button class="nav-tab" data-type="SUSPICIOUS_ACTIVITY" onclick="filterAlerts(this, 'SUSPICIOUS_ACTIVITY')">
+        <i class="fas fa-exclamation-triangle"></i> Suspicious
+    </button>
+    <button class="nav-tab" data-type="TRAFFIC_SPIKE" onclick="filterAlerts(this, 'TRAFFIC_SPIKE')">
+        <i class="fas fa-chart-line"></i> Traffic Spike
+    </button>
+</div>
+
+<!-- Filter Bar -->
+<div class="filter-bar">
+    <select class="filter-select" id="filterSeverity" onchange="refreshAlerts()">
+        <option value="">All Severities</option>
+        <option value="CRITICAL">Critical</option>
+        <option value="HIGH">High</option>
+        <option value="MEDIUM">Medium</option>
+        <option value="LOW">Low</option>
+    </select>
+    <div style="margin-left:auto;">
+        <span style="font-size:12px;color:var(--text-muted);" id="alertCountLabel">0 alerts</span>
+    </div>
+</div>
+
+<!-- Alerts Table -->
+<div class="glass-card" style="padding:0;overflow:hidden;">
+    <div class="data-table-wrapper" style="max-height:calc(100vh - 300px);overflow-y:auto;">
+        <table class="data-table" id="alertsTable">
+            <thead>
+                <tr>
+                    <th>Time</th>
+                    <th>Type</th>
+                    <th>Severity</th>
+                    <th>Source IP</th>
+                    <th>Description</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="alertsBody">
+                <tr>
+                    <td colspan="6" class="empty-state" style="padding:60px;">
+                        <i class="fas fa-shield-check" style="font-size:36px;"></i>
+                        <h3>No alerts</h3>
+                        <p>No security alerts have been generated yet</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Alert Detail Modal -->
+<div class="modal fade" id="alertDetailModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content" style="background:var(--bg-card);border:1px solid var(--border-color);">
+            <div class="modal-header" style="border-color:var(--border-color);">
+                <h5 class="modal-title" style="color:var(--text-primary);">
+                    <i class="fas fa-shield-alt" style="color:var(--accent-primary);"></i> Alert Details
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="alertDetailBody" style="color:var(--text-primary);">
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/alerts.js') }}"></script>
+{% endblock %}

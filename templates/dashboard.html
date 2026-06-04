@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<!-- ============================================================
+     STAT CARDS
+     ============================================================ -->
+<div class="stats-grid">
+    <div class="stat-card packets">
+        <div class="stat-card-header">
+            <span class="stat-card-label">Total Packets</span>
+            <div class="stat-card-icon"><i class="fas fa-box"></i></div>
+        </div>
+        <div class="stat-card-value" id="statTotalPackets">0</div>
+        <div class="stat-card-change neutral" id="statPPS">
+            <i class="fas fa-arrow-right"></i> <span>0 pps</span>
+        </div>
+    </div>
+
+    <div class="stat-card connections">
+        <div class="stat-card-header">
+            <span class="stat-card-label">Active Connections</span>
+            <div class="stat-card-icon"><i class="fas fa-plug"></i></div>
+        </div>
+        <div class="stat-card-value" id="statActiveConnections">0</div>
+        <div class="stat-card-change neutral">
+            <i class="fas fa-network-wired"></i> <span id="statUniqueIPs">0 unique IPs</span>
+        </div>
+    </div>
+
+    <div class="stat-card alerts">
+        <div class="stat-card-header">
+            <span class="stat-card-label">Alerts Generated</span>
+            <div class="stat-card-icon"><i class="fas fa-bell"></i></div>
+        </div>
+        <div class="stat-card-value" id="statAlerts">0</div>
+        <div class="stat-card-change negative" id="statUnresolved">
+            <i class="fas fa-exclamation-triangle"></i> <span>0 unresolved</span>
+        </div>
+    </div>
+
+    <div class="stat-card threat">
+        <div class="stat-card-header">
+            <span class="stat-card-label">Threat Score</span>
+            <div class="stat-card-icon"><i class="fas fa-skull-crossbones"></i></div>
+        </div>
+        <div class="stat-card-value" id="statThreatScore">0</div>
+        <div class="threat-meter">
+            <div class="threat-meter-fill low" id="threatMeterFill" style="width: 0%"></div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================
+     MIDDLE ROW: AI Status + Mini Traffic Chart
+     ============================================================ -->
+<div class="grid-2-1" style="margin-bottom:24px;">
+    <!-- Mini Traffic Chart -->
+    <div class="glass-card">
+        <div class="glass-card-title">
+            <i class="fas fa-chart-area"></i> Traffic Overview (Last 60s)
+        </div>
+        <div class="chart-container" style="min-height:200px;">
+            <canvas id="miniTrafficChart"></canvas>
+        </div>
+    </div>
+
+    <!-- AI Detection Status -->
+    <div class="glass-card">
+        <div class="glass-card-title">
+            <i class="fas fa-brain"></i> AI Detection
+        </div>
+        <div class="ai-status normal" id="aiStatusCard">
+            <div class="ai-status-icon">
+                <i class="fas fa-check-circle" id="aiStatusIcon"></i>
+            </div>
+            <div>
+                <div class="ai-status-text" id="aiStatusText">Normal</div>
+                <div class="ai-status-sub" id="aiStatusSub">System operating normally</div>
+            </div>
+        </div>
+        <div style="margin-top:20px;">
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+                <span style="font-size:12px;color:var(--text-secondary);">AI Model Status</span>
+                <span style="font-size:12px;font-weight:600;" id="aiModelStatus">Collecting Data</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+                <span style="font-size:12px;color:var(--text-secondary);">Predictions Made</span>
+                <span style="font-size:12px;font-weight:600;font-family:'JetBrains Mono',monospace;" id="aiPredictions">0</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+                <span style="font-size:12px;color:var(--text-secondary);">Anomalies Detected</span>
+                <span style="font-size:12px;font-weight:600;font-family:'JetBrains Mono',monospace;" id="aiAnomalies">0</span>
+            </div>
+            <button class="btn btn-outline-info btn-sm w-100" id="btnRetrainAI" style="margin-top:15px;">
+                <i class="fas fa-sync-alt"></i> Retrain AI on Live Traffic
+            </button>
+            <div id="aiRetrainStatus" style="font-size:11px; text-align:center; margin-top:8px; display:none;"></div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================
+     BOTTOM ROW: Protocol Chart + Recent Alerts
+     ============================================================ -->
+<div class="grid-2">
+    <!-- Protocol Distribution -->
+    <div class="glass-card">
+        <div class="glass-card-title">
+            <i class="fas fa-pie-chart"></i> Protocol Distribution
+        </div>
+        <div class="chart-container" style="min-height:220px; max-width:300px; margin:0 auto;">
+            <canvas id="protocolChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Recent Alerts -->
+    <div class="glass-card">
+        <div class="glass-card-title">
+            <i class="fas fa-exclamation-circle"></i> Recent Alerts
+        </div>
+        <div class="data-table-wrapper" style="max-height:280px;overflow-y:auto;">
+            <table class="data-table" id="recentAlertsTable">
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Type</th>
+                        <th>Severity</th>
+                        <th>Source IP</th>
+                    </tr>
+                </thead>
+                <tbody id="recentAlertsBody">
+                    <tr>
+                        <td colspan="4" class="empty-state" style="padding:30px;">
+                            <i class="fas fa-check-circle" style="font-size:24px;"></i>
+                            <p>No alerts yet</p>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}?v=1.1"></script>
+{% endblock %}

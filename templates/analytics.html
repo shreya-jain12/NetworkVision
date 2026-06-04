@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Analytics{% endblock %}
+{% block page_title %}Analytics{% endblock %}
+
+{% block content %}
+<!-- Top Charts Row -->
+<div class="grid-2" style="margin-bottom:24px;">
+    <!-- Traffic Over Time -->
+    <div class="glass-card">
+        <div class="glass-card-title">
+            <i class="fas fa-chart-area"></i> Traffic Over Time
+        </div>
+        <div class="chart-container">
+            <canvas id="trafficTimeChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Protocol Distribution -->
+    <div class="glass-card">
+        <div class="glass-card-title">
+            <i class="fas fa-chart-pie"></i> Protocol Distribution
+        </div>
+        <div class="chart-container" style="max-width:320px;margin:0 auto;">
+            <canvas id="protocolPieChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- Middle Charts Row -->
+<div class="grid-2" style="margin-bottom:24px;">
+    <!-- Top Source IPs -->
+    <div class="glass-card">
+        <div class="glass-card-title">
+            <i class="fas fa-server"></i> Top Source IPs
+        </div>
+        <div class="chart-container">
+            <canvas id="topIPsChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Top Destination Ports -->
+    <div class="glass-card">
+        <div class="glass-card-title">
+            <i class="fas fa-door-open"></i> Top Destination Ports
+        </div>
+        <div class="chart-container">
+            <canvas id="topPortsChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- Bottom Row: Attack Trends -->
+<div class="glass-card">
+    <div class="glass-card-title">
+        <i class="fas fa-shield-virus"></i> Attack Detection Trends
+    </div>
+    <div class="chart-container" style="min-height:280px;">
+        <canvas id="attackTrendsChart"></canvas>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/analytics.js') }}"></script>
+{% endblock %}

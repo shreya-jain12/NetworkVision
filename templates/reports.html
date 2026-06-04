@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Reports{% endblock %}
+{% block page_title %}Reports{% endblock %}
+
+{% block content %}
+<!-- Actions Bar -->
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;">
+    <div>
+        <h2 style="font-size:16px;font-weight:600;color:var(--text-primary);margin-bottom:4px;">Security Reports</h2>
+        <p style="font-size:13px;color:var(--text-secondary);margin:0;">Generate and download comprehensive security reports</p>
+    </div>
+    <button class="btn-cyber btn-cyber-primary" id="btnGenerate" onclick="generateReport()">
+        <i class="fas fa-file-pdf"></i> Generate Report
+    </button>
+</div>
+
+<!-- Generation Status -->
+<div class="glass-card" id="generateStatus" style="display:none;">
+    <div style="display:flex;align-items:center;gap:12px;">
+        <div class="spinner"></div>
+        <span style="font-size:14px;color:var(--text-secondary);">Generating report...</span>
+    </div>
+</div>
+
+<!-- Reports List -->
+<div class="glass-card">
+    <div class="glass-card-title">
+        <i class="fas fa-folder-open"></i> Available Reports
+    </div>
+    <div id="reportsList">
+        <div class="empty-state">
+            <i class="fas fa-file-circle-plus"></i>
+            <h3>No reports yet</h3>
+            <p>Click "Generate Report" to create your first security report</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/reports.js') }}"></script>
+{% endblock %}
